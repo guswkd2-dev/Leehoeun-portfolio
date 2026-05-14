@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이호은 · 서비스 기획</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #f5efe4;
+  --bg2:       #ebe2d1;
+  --surface:   #fbf6ec;
+  --surface2:  #f1ead8;
+  --border:    #e3d8c2;
+  --border2:   #c9b999;
+  --accent:    #a07a52;
+  --accent2:   #7f5d38;
+  --accent-bg: #ecdfc9;
+  --warm:      #b97a42;
+  --warm-bg:   #f4e6cd;
+  --green:     #7d8f60;
+  --green-bg:  #e8edd9;
+  --red:       #b85a48;
+  --text:      #3a2d1d;
+  --text2:     #5a4836;
+  --muted:     #8a7860;
+  --dim:       #b0a187;
+  --mono:      'JetBrains Mono', monospace;
+  --sans:      'Noto Sans KR', sans-serif;
+  --shadow:    0 1px 3px rgba(74,52,28,0.06), 0 4px 16px rgba(74,52,28,0.04);
+  --shadow-md: 0 4px 12px rgba(74,52,28,0.08), 0 12px 40px rgba(74,52,28,0.05);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* subtle grid bg */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.25;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 0 48px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(245,239,228,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+.nav-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--green);
+  padding: 4px 12px;
+  border: 1px solid rgba(125,143,96,0.3);
+  border-radius: 20px;
+  background: var(--green-bg);
+  font-weight: 500;
+}
+
+/* ── ALL SECTIONS ── */
+section { position: relative; z-index: 1; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 48px 80px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid rgba(160,122,82,0.25);
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 28px;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.1s forwards;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.hero-name {
+  font-size: clamp(52px, 7.5vw, 96px);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  margin-bottom: 6px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.2s forwards;
+}
+
+.hero-name .dot { color: var(--accent); }
+
+.hero-role {
+  font-size: clamp(18px, 2.5vw, 28px);
+  font-weight: 300;
+  color: var(--muted);
+  margin-bottom: 32px;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.3s forwards;
+}
+
+.hero-desc {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 520px;
+  line-height: 1.85;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.4s forwards;
+}
+.hero-desc strong { color: var(--text); font-weight: 600; }
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 44px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.5s forwards;
+}
+
+.tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  background: var(--surface);
+  letter-spacing: 0.03em;
+  transition: all 0.2s;
+  box-shadow: var(--shadow);
+}
+.tag:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.6s forwards;
+}
+
+.btn-primary {
+  padding: 12px 28px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(160,122,82,0.3);
+}
+.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(160,122,82,0.35); }
+
+.btn-ghost {
+  padding: 12px 28px;
+  background: var(--surface);
+  color: var(--text2);
+  font-family: var(--mono);
+  font-size: 12px;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  letter-spacing: 0.04em;
+  box-shadow: var(--shadow);
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* hero deco numbers */
+.hero-stats {
+  position: absolute;
+  right: 48px;
+  bottom: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.8s forwards;
+}
+
+.stat-item {
+  text-align: right;
+}
+.stat-num {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+.stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+/* scroll hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 48px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: fadeUp 0.5s 1s forwards;
+  letter-spacing: 0.08em;
+}
+.scroll-line { width: 32px; height: 1px; background: var(--dim); }
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0 48px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── SECTION COMMON ── */
+.section-wrap {
+  padding: 96px 48px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 48px;
+}
+
+/* ── SUMMARY ── */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #d2b48c);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border2);
+}
+.summary-card:hover::after { transform: scaleX(1); }
+
+.card-icon {
+  width: 44px; height: 44px;
+  background: var(--accent-bg);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(160,122,82,0.2);
+}
+
+.card-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/* ── PROJECTS ── */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.project-item:hover {
+  border-color: var(--border2);
+  box-shadow: var(--shadow-md);
+}
+
+.project-item.open {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(160,122,82,0.1), var(--shadow-md);
+}
+
+.project-header {
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.project-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--dim);
+  min-width: 28px;
+  font-weight: 500;
+}
+
+.project-info { flex: 1; }
+
+.project-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.project-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.status-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+.status-live   { background: var(--green-bg);   color: var(--green);  border: 1px solid rgba(125,143,96,0.3); }
+.status-done   { background: var(--accent-bg);  color: var(--accent); border: 1px solid rgba(160,122,82,0.25); }
+.status-wip    { background: var(--warm-bg);    color: var(--warm);   border: 1px solid rgba(185,122,66,0.25); }
+
+.project-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.project-stack {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.stack-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  padding: 3px 8px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+}
+
+.project-arrow {
+  font-size: 13px;
+  color: var(--dim);
+  transition: all 0.3s;
+  min-width: 20px;
+  text-align: center;
+}
+.project-item.open .project-arrow { transform: rotate(90deg); color: var(--accent); }
+
+/* PROJECT DETAIL */
+.project-detail {
+  display: none;
+  padding: 0 28px 28px;
+  border-top: 1px solid var(--border);
+  animation: slideDown 0.25s ease;
+}
+.project-item.open .project-detail { display: block; }
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+  margin-bottom: 20px;
+}
+
+.detail-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.detail-box-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.detail-box ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+
+.detail-box li {
+  font-size: 12px;
+  color: var(--text2);
+  padding-left: 12px;
+  position: relative;
+  line-height: 1.5;
+}
+.detail-box li::before { content: '—'; position: absolute; left: 0; color: var(--dim); font-size: 10px; top: 2px; }
+
+.detail-results {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.result-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--green);
+  padding: 7px 14px;
+  background: var(--green-bg);
+  border: 1px solid rgba(125,143,96,0.3);
+  border-radius: 6px;
+  font-weight: 500;
+}
+.result-chip::before { content: '↗'; font-family: var(--mono); font-size: 10px; }
+
+/* PLAN BLOCK */
+.plan-block {
+  margin-top: 20px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.plan-titlebar {
+  padding: 10px 18px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot-r { background: #c97b6a; }
+.dot-y { background: #d4ac6a; }
+.dot-g { background: #9aab7a; }
+
+.plan-filename {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.plan-rows { padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+
+.plan-row { display: flex; gap: 16px; font-size: 12px; }
+
+.plan-key {
+  font-family: var(--mono);
+  color: var(--accent);
+  min-width: 130px;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+.plan-val { color: var(--text2); line-height: 1.55; }
+
+/* ── SKILLS ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.skill-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 20px;
+  box-shadow: var(--shadow);
+}
+
+.skill-group-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.skill-list { display: flex; flex-direction: column; gap: 12px; }
+
+.skill-item { display: flex; flex-direction: column; gap: 5px; }
+
+.skill-name {
+  font-size: 12px;
+  color: var(--text2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skill-pct {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--dim);
+}
+
+.skill-bar-bg {
+  height: 3px;
+  background: var(--bg2);
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.skill-bar {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), #d2b48c);
+}
+
+/* ── CLOSING ── */
+#closing {
+  padding: 120px 48px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.closing-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.closing-text {}
+
+.closing-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+}
+
+.closing-title {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.closing-title span { color: var(--accent); }
+
+.closing-sub {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.contact-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text2);
+  text-decoration: none;
+  padding: 12px 16px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: all 0.2s;
+  font-family: var(--mono);
+}
+.contact-item:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+
+.contact-icon {
+  width: 32px; height: 32px;
+  background: var(--accent-bg);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  background: var(--surface);
+}
+
+.footer-copy {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--dim);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s, transform 0.55s;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  #hero, .section-wrap { padding-left: 20px; padding-right: 20px; }
+  .hero-stats { display: none; }
+  .summary-grid, .skills-grid { grid-template-columns: 1fr; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .closing-inner { grid-template-columns: 1fr; gap: 40px; }
+  footer { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">이호은.portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#summary">about</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#closing">contact</a></li>
+  </ul>
+  <div class="nav-badge">▶ 5개 시스템 운영 중</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">SERVICE PLANNER · AI 솔루션 · PORTFOLIO</div>
+  <h1 class="hero-name">이호은<span class="dot">.</span></h1>
+  <p class="hero-role">서비스 기획 · AI 솔루션</p>
+  <p class="hero-desc">
+    실무 현장에서 출발하여, <strong>AI와 자동화로 업무 문제를 직접 기획-해결해온 사람</strong>입니다.<br>
+    기획을 문서로 종결하지 않고, <strong>작동하는 시스템으로 완성하는 방식</strong>을 실전에서 반복해왔습니다.
+  </p>
+  <div class="hero-tags">
+    <span class="tag">건설엔지니어링 업계 / 총무 대리</span>
+    <span class="tag">건설엔지니어링 업계 경력</span>
+    <span class="tag">FastAPI · Vanilla JS · Python</span>
+    <span class="tag">AI 코딩 어시스턴트 활용 MVP 개발</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">프로젝트 보기 →</a>
+    <a href="#closing" class="btn-ghost">연락하기</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">9</div>
+      <div class="stat-label">PROJECTS BUILT</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">SYSTEMS LIVE</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">30→5</div>
+      <div class="stat-label">MIN SAVED / MONTH</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span class="scroll-line"></span>
+    scroll to explore
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="section-eyebrow">SUMMARY</p>
+      <h2 class="section-title">세 가지 강점</h2>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-card reveal" style="transition-delay:0.1s">
+        <div class="card-icon">🏗</div>
+        <p class="card-eyebrow">실무 도메인 이해</p>
+        <h3 class="card-title">현장 + 본사 실무</h3>
+        <p class="card-desc">건설사 현장기사부터 안전진단 업계 총무까지, 현장 공무·관리직 이해관계자에 이르는 다양한 업무 흐름을 실무 경험으로 체득.</p>
+      </div>
+      <div class="summary-card reveal" style="transition-delay:0.2s">
+        <div class="card-icon">⚙️</div>
+        <p class="card-eyebrow">기획 → 구현</p>
+        <h3 class="card-title">요구사항 정의부터 배포까지</h3>
+        <p class="card-desc">문제 정의 → 사용자 플로우 설계 → DB 스키마 → API → 프론트엔드 → 배포까지 전 파이프라인을 기획자 관점에서 직접 검증하며 단독 수행.</p>
+      </div>
+      <div class="summary-card reveal" style="transition-delay:0.3s">
+        <div class="card-icon">🤖</div>
+        <p class="card-eyebrow">AI 활용</p>
+        <h3 class="card-title">LLM 기반 개발 내재화</h3>
+        <p class="card-desc">Claude, GPT 코딩 어시스턴트를 적극 활용. 비개발 직군으로서 AI 기반 MVP를 직접 만들어내는 바이브 코딩 실전 경험. sLLM 솔루션 가능성과 한계 현장 검증.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="section-eyebrow">PROJECTS</p>
+      <h2 class="section-title">기획하고 직접 만든 시스템들</h2>
+    </div>
+
+    <div class="projects-list">
+
+      <!-- P01 -->
+      <div class="project-item reveal" onclick="toggleProject(this)">
+        <div class="project-header">
+          <span class="project-num">P01</span>
+          <div class="project-info">
+            <div class="project-title-row">
+              <span class="project-name">총무관리시스템 v3</span>
+              <span class="status-badge status-live">▶ 사내 운영 중</span>
+            </div>
+            <div class="project-sub">사내 업무·프로젝트·예산·노하우 통합 관리 웹 서비스</div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-tag">FastAPI</span>
+            <span class="stack-tag">Vanilla JS</span>
+            <span class="stack-tag">JSON DB</span>
+            <span class="stack-tag">JWT</span>
+          </div>
+          <div class="project-arrow">▶</div>
+        </div>
+        <div class="project-detail">
+          <div class="detail-grid">
+            <div class="detail-box">
+              <div class="detail-box-label">PROBLEM</div>
+              <ul>
+                <li>ERP 없이 업무지시·예산이 구두·카톡으로만 관리, 이력 추적 불가</li>
+                <li>담당자 교체 시 인수인계 체계 부재</li>
+                <li>노하우·기존 정보가 개인 문서에만 존재</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">기획 핵심 결정</div>
+              <ul>
+                <li>업무 흐름 반영 6탭 구조 설계</li>
+                <li>할일-비용 자동 연동 규칙 정의</li>
+                <li>11단계 구현 로드맵 수립</li>
+                <li>경량 단독 운영 구조 선택</li>
+                <li>위치 무관 ID 기반 인증 설계</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">RESULT</div>
+              <ul>
+                <li>현재 총무팀 사내 실운영 중</li>
+                <li>판단 기준 문의 주 5회 → 1~2회</li>
+                <li>노하우 DB 누적으로 반복 질문 감소</li>
+                <li>업재 문의 월 10회 → 3회</li>
+              </ul>
+            </div>
+          </div>
+          <div class="plan-block">
+            <div class="plan-titlebar">
+              <div class="dot dot-r"></div>
+              <div class="dot dot-y"></div>
+              <div class="dot dot-g"></div>
+              <span class="plan-filename">master-plan.md — 기획 산출물 요약</span>
+            </div>
+            <div class="plan-rows">
+              <div class="plan-row">
+                <span class="plan-key">아키텍처</span>
+                <span class="plan-val">FastAPI + Vanilla JS 단일 index.html / JSON 파일 기반 저장 / JWT 인증 / start.bat 단독 실행</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">6탭 구조</span>
+                <span class="plan-val">대시보드 · 할일 · 비용 · 프로젝트 · 노하우 · 아카이브 — 업무 흐름 그대로 반영</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">데이터 연동 규칙</span>
+                <span class="plan-val">할일 금액 입력 시 비용 자동 생성, 완료 시 아카이브 자동 이동, 프로젝트 진행률 자동 계산</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">인증 설계</span>
+                <span class="plan-val">IP 제한 대신 JWT 기반 / 토큰 만료 8시간 / bcrypt 해시 / 사용자별 데이터 완전 분리</span>
+              </div>
+            </div>
+          </div>
+          <div class="detail-results" style="margin-top:16px">
+            <span class="result-chip">판단 기준 문의 5회 → 1~2회</span>
+            <span class="result-chip">노하우 DB 반복 질문 대폭 감소</span>
+            <span class="result-chip">현재 사내 실운영 중</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P02 -->
+      <div class="project-item reveal" onclick="toggleProject(this)">
+        <div class="project-header">
+          <span class="project-num">P02</span>
+          <div class="project-info">
+            <div class="project-title-row">
+              <span class="project-name">유류비 자동화 처리 서비스</span>
+              <span class="status-badge status-done">○ 배포 완료</span>
+            </div>
+            <div class="project-sub">법인 유류 청구서 파싱 → 검증 → 정산 자동화 파이프라인</div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">파싱</span>
+            <span class="stack-tag">Excel</span>
+            <span class="stack-tag">자동화</span>
+          </div>
+          <div class="project-arrow">▶</div>
+        </div>
+        <div class="project-detail">
+          <div class="detail-grid">
+            <div class="detail-box">
+              <div class="detail-box-label">PROBLEM</div>
+              <ul>
+                <li>50여 대 법인차 유류 청구서를 매월 수작업 대조</li>
+                <li>청구 오류 발견이 사후에 이루어짐</li>
+                <li>회사별 분류 처리 누락 위험</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">기획 핵심 결정</div>
+              <ul>
+                <li>4단계 처리 파이프라인 구조 정의</li>
+                <li>사전 검증으로 오류 감지 시점 이동</li>
+                <li>법인 분류 기준 코드화·자동화</li>
+                <li>기존 Excel 출력 포맷 유지</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">RESULT</div>
+              <ul>
+                <li>수작업 대조 업무 자동화</li>
+                <li>청구 오류 사전 감지 체계 구축</li>
+                <li>월별 정산 소요시간 30분 → 5분</li>
+              </ul>
+            </div>
+          </div>
+          <div class="detail-results" style="margin-top:16px">
+            <span class="result-chip">월 정산 30분 → 5분</span>
+            <span class="result-chip">오류 사전 감지 체계</span>
+            <span class="result-chip">수작업 완전 자동화</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P03 -->
+      <div class="project-item reveal" onclick="toggleProject(this)">
+        <div class="project-header">
+          <span class="project-num">P03</span>
+          <div class="project-info">
+            <div class="project-title-row">
+              <span class="project-name">차량 운용 관리 시스템</span>
+              <span class="status-badge status-live">▶ 사내 운영 중</span>
+            </div>
+            <div class="project-sub">법인차 75대 대비 차량운용 칸반 보드</div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-tag">Vanilla JS</span>
+            <span class="stack-tag">칸반 보드</span>
+            <span class="stack-tag">Excel I/O</span>
+            <span class="stack-tag">드래그&드롭</span>
+          </div>
+          <div class="project-arrow">▶</div>
+        </div>
+        <div class="project-detail">
+          <div class="detail-grid">
+            <div class="detail-box">
+              <div class="detail-box-label">PROBLEM</div>
+              <ul>
+                <li>75대 차량 정보가 Excel 파일 여러 개에 분산</li>
+                <li>3개 법인 차량을 2명이서 배분, 실시간 현황 파악 불가</li>
+                <li>만기·반납 일정 누락 위험 상존</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">기획 핵심 결정</div>
+              <ul>
+                <li>칸반 보드로 배분 시각화</li>
+                <li>Excel I/O로 기존 워크플로우 호환</li>
+                <li>만기 일정 가시화로 누락 방지</li>
+                <li>드래그 UX로 배정 변경 단순화</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">RESULT</div>
+              <ul>
+                <li>분산 Excel → 단일 시스템 통합</li>
+                <li>만기 일정 가시화로 누락 방지</li>
+                <li>기존 Excel 업무 플로우와 호환 유지</li>
+              </ul>
+            </div>
+          </div>
+          <div class="detail-results" style="margin-top:16px">
+            <span class="result-chip">75대 → 단일 칸반 통합</span>
+            <span class="result-chip">만기 누락 위험 제거</span>
+            <span class="result-chip">기존 Excel 호환 유지</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P04 -->
+      <div class="project-item reveal" onclick="toggleProject(this)">
+        <div class="project-header">
+          <span class="project-num">P04</span>
+          <div class="project-info">
+            <div class="project-title-row">
+              <span class="project-name">NetDiag — 네트워크 진단 도구</span>
+              <span class="status-badge status-done">○ 관리팀 배포 중</span>
+            </div>
+            <div class="project-sub">IP 자동수집 + 장애 원인 분석 내재화 프로그램</div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">Tkinter</span>
+            <span class="stack-tag">네트워크</span>
+            <span class="stack-tag">JSON 로그</span>
+          </div>
+          <div class="project-arrow">▶</div>
+        </div>
+        <div class="project-detail">
+          <div class="detail-grid">
+            <div class="detail-box">
+              <div class="detail-box-label">PROBLEM</div>
+              <ul>
+                <li>반복 발생하는 사무실 네트워크 장애</li>
+                <li>외부 IT 업체 의존 → 대응 지연비용 발생</li>
+                <li>장애 원인 파악 없이 임시 해결 반복</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">기획 핵심 결정</div>
+              <ul>
+                <li>v1→v4 아키텍처 전환 의사결정</li>
+                <li>8단계 구현 우선순위 로드맵 수립</li>
+                <li>비개발자 운영용 에러 안내 9종 설계</li>
+                <li>장애 이력 축적 패턴 분석 구조</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">RESULT</div>
+              <ul>
+                <li>장애 주기 매월 → 2주에 1회</li>
+                <li>외부 IT 업체 의존도 감소</li>
+                <li>진단 체계 내재화, 재현 가능 구조</li>
+              </ul>
+            </div>
+          </div>
+          <div class="detail-results" style="margin-top:16px">
+            <span class="result-chip">장애 주기 절반 감소</span>
+            <span class="result-chip">외부 IT 의존도 감소</span>
+            <span class="result-chip">진단 체계 내재화</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P05 -->
+      <div class="project-item reveal" onclick="toggleProject(this)">
+        <div class="project-header">
+          <span class="project-num">P05</span>
+          <div class="project-info">
+            <div class="project-title-row">
+              <span class="project-name">법인 통합 업무관리 시스템 v3</span>
+              <span class="status-badge status-wip">◎ 구현 중 (12/14)</span>
+            </div>
+            <div class="project-sub">스케줄러 기반 법인차 현장 통합 관리 웹 서비스</div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-tag">FastAPI</span>
+            <span class="stack-tag">SQLite</span>
+            <span class="stack-tag">스케줄러</span>
+            <span class="stack-tag">14개 모듈</span>
+          </div>
+          <div class="project-arrow">▶</div>
+        </div>
+        <div class="project-detail">
+          <div class="detail-grid">
+            <div class="detail-box">
+              <div class="detail-box-label">PROBLEM</div>
+              <ul>
+                <li>법인차 현장 배차 스케줄 통합 관리 부재</li>
+                <li>현장별 차량 현황 실시간 파악 불가</li>
+                <li>배차 충돌·누락 반복 발생</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">기획 핵심 결정</div>
+              <ul>
+                <li>스케줄러 기반 배차 관리 구조</li>
+                <li>현장별 차량 현황 통합 뷰</li>
+                <li>14개 기능 모듈 설계·구현</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">RESULT (진행중)</div>
+              <ul>
+                <li>12/14 기능 구현 완료</li>
+                <li>배차 충돌 방지 구조 확립</li>
+              </ul>
+            </div>
+          </div>
+          <div class="detail-results" style="margin-top:16px">
+            <span class="result-chip">14개 모듈 중 12개 완료</span>
+            <span class="result-chip">배차 충돌 방지 구조 확립</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P06 -->
+      <div class="project-item reveal" onclick="toggleProject(this)">
+        <div class="project-header">
+          <span class="project-num">P06</span>
+          <div class="project-info">
+            <div class="project-title-row">
+              <span class="project-name">물품 신청 키오스크 시스템</span>
+              <span class="status-badge status-live">▶ 사내 운영 중</span>
+            </div>
+            <div class="project-sub">소모품 신청 키오스크(모바일) + 관리자 재고 처리 이중 웹 서비스</div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-tag">FastAPI</span>
+            <span class="stack-tag">SQLite</span>
+            <span class="stack-tag">키오스크 UI</span>
+            <span class="stack-tag">Excel 출력</span>
+          </div>
+          <div class="project-arrow">▶</div>
+        </div>
+        <div class="project-detail">
+          <div class="detail-grid">
+            <div class="detail-box">
+              <div class="detail-box-label">PROBLEM</div>
+              <ul>
+                <li>소모품 신청이 구두·메모지로 처리, 이력 추적 불가</li>
+                <li>재고 파악 없이 보충 → 과다 구매 반복</li>
+                <li>법인별 사용량 집계 불가, 정산 근거 부재</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">기획 핵심 결정</div>
+              <ul>
+                <li>키오스크(폰) + 관리자 이중 UI 구조 설계</li>
+                <li>신청→지급→재고차감 3단계 상태 흐름 정의</li>
+                <li>법인별 시트 분리 Excel 출력 설계</li>
+                <li>인증 없는 키오스크 / 인증 있는 관리자 분리</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">RESULT</div>
+              <ul>
+                <li>신청 이력 자동 기록 · 재고 자동 차감 체계 확립</li>
+                <li>지급불가 시 사유+예정일 기록 구조화</li>
+                <li>법인별 사용량 Excel 자동 출력</li>
+                <li>30초 폴링 실시간 신청 현황 관리자 모니터링</li>
+              </ul>
+            </div>
+          </div>
+          <div class="plan-block">
+            <div class="plan-titlebar">
+              <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+              <span class="plan-filename">master-plan.md — 기획 산출물 요약</span>
+            </div>
+            <div class="plan-rows">
+              <div class="plan-row">
+                <span class="plan-key">아키텍처</span>
+                <span class="plan-val">FastAPI + SQLite / /kiosk (폰 UI) + /admin (관리자) 이중 페이지 / DDNS 포트포워딩</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">상태 흐름</span>
+                <span class="plan-val">pending → done (재고 차감) / failed (사유+예정일 필수) — 명확한 분기 설계</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">Excel 출력</span>
+                <span class="plan-val">법인별 시트 분리 + 전체 시트 / 신청일시·팀·품목·수량·상태 컬럼 자동 생성</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">키오스크 UX</span>
+                <span class="plan-val">인증 없는 폰 접속 / 법인→팀→품목→제출→자동 초기화 단방향 플로우</span>
+              </div>
+            </div>
+          </div>
+          <div class="detail-results" style="margin-top:16px">
+            <span class="result-chip">구두 신청 → 디지털 이력 전환</span>
+            <span class="result-chip">재고 자동 차감 체계</span>
+            <span class="result-chip">법인별 Excel 자동 출력</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P07 -->
+      <div class="project-item reveal" onclick="toggleProject(this)">
+        <div class="project-header">
+          <span class="project-num">P07</span>
+          <div class="project-info">
+            <div class="project-title-row">
+              <span class="project-name">주차관리 시스템</span>
+              <span class="status-badge status-live">▶ 사내 운영 중</span>
+            </div>
+            <div class="project-sub">4개 사무소 151개 슬롯 · 주차권 배정 및 법인별 비용 정산 시스템</div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">JSON DB</span>
+            <span class="stack-tag">EXE 배포</span>
+            <span class="stack-tag">Excel I/O</span>
+          </div>
+          <div class="project-arrow">▶</div>
+        </div>
+        <div class="project-detail">
+          <div class="detail-grid">
+            <div class="detail-box">
+              <div class="detail-box-label">PROBLEM</div>
+              <ul>
+                <li>4개 사무소 151개 주차 슬롯을 Excel 수작업 관리</li>
+                <li>법인별 주차비 정산 근거 매월 수작업 재집계</li>
+                <li>기본권·정기권·할인권 혼재로 단가 오류 위험</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">기획 핵심 결정</div>
+              <ul>
+                <li>슬롯 단위 배정 관리 구조 설계</li>
+                <li>대시보드로 법인별 점유율 실시간 시각화</li>
+                <li>권종별 단가 코드화로 오류 방지</li>
+                <li>설치 없는 EXE 단독 실행 배포 방식 선택</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">RESULT</div>
+              <ul>
+                <li>151슬롯 실시간 배정 현황 단일 화면 통합</li>
+                <li>법인별 월별 정산 자동 집계</li>
+                <li>권종 오류 방지 체계 확립</li>
+              </ul>
+            </div>
+          </div>
+          <div class="plan-block">
+            <div class="plan-titlebar">
+              <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+              <span class="plan-filename">system-spec — 기획 산출물 요약</span>
+            </div>
+            <div class="plan-rows">
+              <div class="plan-row">
+                <span class="plan-key">5개 뷰 구조</span>
+                <span class="plan-val">대시보드 · 주차권 현황 · 배정 관리 · 비용 정산 · 슬롯 설정</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">데이터 모델</span>
+                <span class="plan-val">슬롯·차량·운전자·법인·권종·납부 여부 — JSON 기반 단독 저장</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">정산 자동화</span>
+                <span class="plan-val">권종별 단가 × 배정 수량 자동 계산 / 법인별 월별 정산 Excel 출력</span>
+              </div>
+            </div>
+          </div>
+          <div class="detail-results" style="margin-top:16px">
+            <span class="result-chip">151슬롯 단일 시스템 통합</span>
+            <span class="result-chip">법인별 정산 자동화</span>
+            <span class="result-chip">EXE 단독 배포</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P08 -->
+      <div class="project-item reveal" onclick="toggleProject(this)">
+        <div class="project-header">
+          <span class="project-num">P08</span>
+          <div class="project-info">
+            <div class="project-title-row">
+              <span class="project-name">자리배치도 &amp; 내선관리 툴</span>
+              <span class="status-badge status-done">○ 배포 완료</span>
+            </div>
+            <div class="project-sub">PDF 도면 기반 드래그&amp;드롭 좌석 배정 · 내선번호 관리 단일 파일 앱</div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-tag">Vanilla JS</span>
+            <span class="stack-tag">SVG</span>
+            <span class="stack-tag">PDF.js</span>
+            <span class="stack-tag">단일 HTML</span>
+          </div>
+          <div class="project-arrow">▶</div>
+        </div>
+        <div class="project-detail">
+          <div class="detail-grid">
+            <div class="detail-box">
+              <div class="detail-box-label">PROBLEM</div>
+              <ul>
+                <li>지사별 자리배치도가 이미지·PDF로만 존재, 변경마다 재작업 필요</li>
+                <li>내선번호 배정 현황 별도 관리, 중복·누락 발생</li>
+                <li>인사이동마다 총무팀 수작업 재배치 반복</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">기획 핵심 결정</div>
+              <ul>
+                <li>PDF 도면을 배경으로 SVG 오버레이 레이어 구조 설계</li>
+                <li>운영/편집/인쇄 3모드 전환 UI 정의</li>
+                <li>서버 없는 단일 HTML + localStorage 구조 선택</li>
+                <li>지사별 탭 전환 + 이름/내선 실시간 검색</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">RESULT</div>
+              <ul>
+                <li>드래그&amp;드롭으로 좌석 배정 즉시 반영</li>
+                <li>내선 중복 자동 감지, 미배정 번호 자동 추천</li>
+                <li>설치 없이 HTML 파일 하나로 전사 배포</li>
+              </ul>
+            </div>
+          </div>
+          <div class="plan-block">
+            <div class="plan-titlebar">
+              <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+              <span class="plan-filename">plan.md — 기획 산출물 요약</span>
+            </div>
+            <div class="plan-rows">
+              <div class="plan-row">
+                <span class="plan-key">렌더 구조</span>
+                <span class="plan-val">레이어 1: PDF Canvas (배경) / 레이어 2: SVG 오브젝트 (드래그) / 레이어 3: UI 패널</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">3모드 설계</span>
+                <span class="plan-val">운영 (직원 배정) / 편집 (가구 배치) / 인쇄 (A3 출력) — 모드별 UI 완전 전환</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">데이터 저장</span>
+                <span class="plan-val">localStorage 자동 저장 / PDF → IndexedDB 캐시 / JSON 백업·복원 지원</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">오브젝트</span>
+                <span class="plan-val">1인석·2인석·L형 책상, FAX, 복합기, 캐비닛, 구역박스 — 그리드 스냅 20px</span>
+              </div>
+            </div>
+          </div>
+          <div class="detail-results" style="margin-top:16px">
+            <span class="result-chip">수작업 재배치 → 드래그&amp;드롭 즉시 반영</span>
+            <span class="result-chip">내선 중복 자동 감지</span>
+            <span class="result-chip">설치 없는 단일 파일 배포</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P09 -->
+      <div class="project-item reveal" onclick="toggleProject(this)">
+        <div class="project-header">
+          <span class="project-num">P09</span>
+          <div class="project-info">
+            <div class="project-title-row">
+              <span class="project-name">카카오톡 일일작업보고 챗봇</span>
+              <span class="status-badge status-done">○ 검증 완료</span>
+            </div>
+            <div class="project-sub">카카오 i 오픈빌더 웹훅 연동 · 대화형 작업보고 수집 &amp; Excel 자동 기록 시스템</div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-tag">Flask</span>
+            <span class="stack-tag">카카오 API</span>
+            <span class="stack-tag">Webhook</span>
+            <span class="stack-tag">Excel 자동화</span>
+          </div>
+          <div class="project-arrow">▶</div>
+        </div>
+        <div class="project-detail">
+          <div class="detail-grid">
+            <div class="detail-box">
+              <div class="detail-box-label">PROBLEM</div>
+              <ul>
+                <li>현장 작업보고가 카카오톡으로 자유 형식 전송, 취합 수작업 소요</li>
+                <li>누락·지연 보고 추적 불가, 월말 집계 어려움</li>
+                <li>보고 형식 불일치로 데이터 활용 불가</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">기획 핵심 결정</div>
+              <ul>
+                <li>카카오 채널 + 오픈빌더 챗봇으로 입력 표준화</li>
+                <li>웹훅 기반 Flask 서버 → Excel 자동 저장 구조</li>
+                <li>월별 시트 자동 분리 + 소속별 색상 구분</li>
+                <li>ERP 연동 확장을 고려한 모듈화 설계</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">RESULT</div>
+              <ul>
+                <li>대화형 순차 입력으로 보고 표준화 달성</li>
+                <li>보고 접수 즉시 Excel 자동 기록</li>
+                <li>월별 시트 자동 생성, 소속별 행 색상 구분</li>
+              </ul>
+            </div>
+          </div>
+          <div class="plan-block">
+            <div class="plan-titlebar">
+              <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+              <span class="plan-filename">README.md — 시스템 구조</span>
+            </div>
+            <div class="plan-rows">
+              <div class="plan-row">
+                <span class="plan-key">처리 흐름</span>
+                <span class="plan-val">직원 카카오톡 → 오픈빌더 챗봇 → 웹훅 → Flask 서버 → Excel 저장</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">입력 표준화</span>
+                <span class="plan-val">대화형 순차 입력 (소속→작업내용→특이사항) — 자유형식 보고 문제 해결</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">Excel 구조</span>
+                <span class="plan-val">월별 시트 자동 생성 / 소속별 행 색상 구분 / 접수 즉시 행 추가</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">확장 설계</span>
+                <span class="plan-val">save_report 함수 분리 → ERP API 호출 코드 추가만으로 연동 가능한 구조</span>
+              </div>
+            </div>
+          </div>
+          <div class="detail-results" style="margin-top:16px">
+            <span class="result-chip">보고 수작업 → 자동 수집</span>
+            <span class="result-chip">표준 포맷 Excel 자동 기록</span>
+            <span class="result-chip">ERP 연동 확장 구조 설계</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="section-eyebrow">SKILLS</p>
+      <h2 class="section-title">기술 & 도구</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group reveal" style="transition-delay:0.1s">
+        <div class="skill-group-title">기획</div>
+        <div class="skill-list">
+          <div class="skill-item">
+            <div class="skill-name"><span>서비스 기획</span><span class="skill-pct">80%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:80%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>사용자 플로우 설계</span><span class="skill-pct">78%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:78%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>요구사항 정의</span><span class="skill-pct">90%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>DB 스키마 설계</span><span class="skill-pct">65%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:65%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="skill-group reveal" style="transition-delay:0.2s">
+        <div class="skill-group-title">개발</div>
+        <div class="skill-list">
+          <div class="skill-item">
+            <div class="skill-name"><span>FastAPI / Python</span><span class="skill-pct">65%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:65%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>Vanilla JS</span><span class="skill-pct">62%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:62%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>HTML / CSS</span><span class="skill-pct">75%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:75%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>REST API 설계</span><span class="skill-pct">68%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:68%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="skill-group reveal" style="transition-delay:0.3s">
+        <div class="skill-group-title">AI 활용</div>
+        <div class="skill-list">
+          <div class="skill-item">
+            <div class="skill-name"><span>LLM 프롬프트 엔지니어링</span><span class="skill-pct">90%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>AI 코딩 어시스턴트</span><span class="skill-pct">92%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:92%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>Claude / GPT API</span><span class="skill-pct">60%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:60%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>sLLM 가능성 검증</span><span class="skill-pct">45%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:45%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="skill-group reveal" style="transition-delay:0.4s">
+        <div class="skill-group-title">도메인</div>
+        <div class="skill-list">
+          <div class="skill-item">
+            <div class="skill-name"><span>건설업 현장 실무</span><span class="skill-pct">95%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:95%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>경영지원·총무 실무</span><span class="skill-pct">85%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>업무 프로세스 분석</span><span class="skill-pct">90%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>Excel / PPT 문서화</span><span class="skill-pct">80%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar" style="width:80%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <div class="closing-inner">
+    <div class="closing-text reveal">
+      <p class="closing-label">SERVICE PLANNER · PORTFOLIO</p>
+      <h2 class="closing-title">
+        건설 현장과 본사 관리 프로세스를<br>
+        모두 이해하는 <span>기획자</span>입니다.
+      </h2>
+      <p class="closing-sub">
+        반복적인 실무 비효율을 AI·자동화 기반 서비스 기획으로 직접 해결해왔습니다.<br>
+        작동하는 시스템을 기획부터 배포까지 단독 수행한 경험을 바탕으로, 더 큰 무대에서 실질적 변화를 만들겠습니다.
+      </p>
+    </div>
+    <div class="contact-card reveal" style="transition-delay:0.15s">
+      <div class="contact-title">연락처</div>
+      <div class="contact-list">
+        <a href="mailto:guswkd2@kakao.com" class="contact-item">
+          <div class="contact-icon">✉</div>
+          guswkd2@kakao.com
+        </a>
+        <a href="tel:010-9479-5011" class="contact-item">
+          <div class="contact-icon">☎</div>
+          010-9479-5011
+        </a>
+        <div class="contact-item" style="cursor:default">
+          <div class="contact-icon">📍</div>
+          서울시 은평구 응암동
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-copy">© 2026 이호은 · 서비스 기획 포트폴리오</span>
+  <span class="footer-copy">SERVICE PLANNER · AI SOLUTIONS</span>
+</footer>
+
+<script>
+function toggleProject(el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.project-item').forEach(p => p.classList.remove('open'));
+  if (!isOpen) el.classList.add('open');
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
