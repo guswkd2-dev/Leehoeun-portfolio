@@ -1155,16 +1155,17 @@ footer {
           <span class="project-num">P05</span>
           <div class="project-info">
             <div class="project-title-row">
-              <span class="project-name">법인 통합 업무관리 시스템 v3</span>
-              <span class="status-badge status-wip">◎ 구현 중 (12/14)</span>
+              <span class="project-name">법인 통합 업무관리 시스템</span>
+              <span class="status-badge status-wip">◎ 구현 중 (11/16 모듈)</span>
             </div>
-            <div class="project-sub">스케줄러 기반 법인차 현장 통합 관리 웹 서비스</div>
+            <div class="project-sub">다법인·다현장 스케줄 / 소모품 / 고정비 통합 관리 웹 서비스 — 21개 테이블 · 63개 API</div>
           </div>
           <div class="project-stack">
             <span class="stack-tag">FastAPI</span>
-            <span class="stack-tag">SQLite</span>
-            <span class="stack-tag">스케줄러</span>
-            <span class="stack-tag">14개 모듈</span>
+            <span class="stack-tag">PostgreSQL</span>
+            <span class="stack-tag">SQLAlchemy 2.0</span>
+            <span class="stack-tag">Alembic</span>
+            <span class="stack-tag">JWT</span>
           </div>
           <div class="project-arrow">▶</div>
         </div>
@@ -1173,30 +1174,68 @@ footer {
             <div class="detail-box">
               <div class="detail-box-label">PROBLEM</div>
               <ul>
-                <li>법인차 현장 배차 스케줄 통합 관리 부재</li>
-                <li>현장별 차량 현황 실시간 파악 불가</li>
-                <li>배차 충돌·누락 반복 발생</li>
+                <li>법인·팀·현장 3계층 조직의 배차 스케줄 통합 관리 부재</li>
+                <li>소모품 신청·고정비 지출이 시스템별로 분산, 법인별 집계 불가</li>
+                <li>사용자마다 볼 수 있는 범위가 달라 단일 화면으로 처리 불가</li>
               </ul>
             </div>
             <div class="detail-box">
               <div class="detail-box-label">기획 핵심 결정</div>
               <ul>
-                <li>스케줄러 기반 배차 관리 구조</li>
-                <li>현장별 차량 현황 통합 뷰</li>
-                <li>14개 기능 모듈 설계·구현</li>
+                <li>법인 → 팀 → 현장 3계층 도메인 모델 정의</li>
+                <li>사용자별 노출 탭까지 DB로 제어하는 동적 권한 구조</li>
+                <li>Alembic 마이그레이션 기반 스키마 버전 관리 도입</li>
+                <li>16개 모듈 단계별 구현 로드맵 수립</li>
               </ul>
             </div>
             <div class="detail-box">
-              <div class="detail-box-label">RESULT (진행중)</div>
+              <div class="detail-box-label">진행 현황</div>
               <ul>
-                <li>12/14 기능 구현 완료</li>
-                <li>배차 충돌 방지 구조 확립</li>
+                <li>21개 테이블 스키마 설계 완료</li>
+                <li>11개 모듈 · 63개 API 엔드포인트 구현</li>
+                <li>인증 · 권한 · 캘린더 · 소모품 · 고정비 동작</li>
+                <li>잔여 5개 모듈(통계·알림·대시보드·비용·이관) 설계 완료</li>
               </ul>
             </div>
           </div>
+          <div class="plan-block">
+            <div class="plan-titlebar">
+              <div class="dot dot-r"></div>
+              <div class="dot dot-y"></div>
+              <div class="dot dot-g"></div>
+              <span class="plan-filename">system-spec — 구현 스펙 요약</span>
+            </div>
+            <div class="plan-rows">
+              <div class="plan-row">
+                <span class="plan-key">아키텍처</span>
+                <span class="plan-val">FastAPI + PostgreSQL / SQLAlchemy 2.0 ORM / Alembic 마이그레이션 / Vanilla JS SPA / Nginx 리버스 프록시</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">데이터 모델</span>
+                <span class="plan-val">21개 테이블 — 법인·팀·현장·사용자 4개 축에 스케줄, 프로젝트, 소모품, 고정비, 비용, 공휴일, 알림 도메인 연결</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">권한 설계</span>
+                <span class="plan-val">JWT(HS256) + bcrypt / 토큰 만료 8시간 / user_corporations · team_sites · team_tabs 매핑으로 사용자별 접근 법인·현장·탭까지 동적 제어</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">API 구조</span>
+                <span class="plan-val">11개 라우터 · 63개 엔드포인트 — auth, users, teams, sites, corporations, sections, schedules, projects, consumables, fixed-costs, holidays</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">프론트엔드</span>
+                <span class="plan-val">빌드 도구 없는 Vanilla JS 약 1,500줄 / FullCalendar 기반 배차 캘린더 / 법인 전환 셀렉터 · 동적 사이드바 · 모달 CRUD</span>
+              </div>
+              <div class="plan-row">
+                <span class="plan-key">이력 추적</span>
+                <span class="plan-val">schedule_logs 테이블로 배차 변경 이력 적재 — 누가 언제 무엇을 바꿨는지 사후 추적 가능</span>
+              </div>
+            </div>
+          </div>
           <div class="detail-results" style="margin-top:16px">
-            <span class="result-chip">14개 모듈 중 12개 완료</span>
-            <span class="result-chip">배차 충돌 방지 구조 확립</span>
+            <span class="result-chip">21개 테이블 · 63개 API 구현</span>
+            <span class="result-chip">3계층 조직 권한 모델 확립</span>
+            <span class="result-chip">배차 변경 이력 추적 구조</span>
           </div>
         </div>
       </div>
